@@ -22,15 +22,15 @@ export class Cv {
       title: 'Desarrollador Web Full Stack',
       subtitle: 'BeSoccer Pro',
       description:
-        'Desarrollo y mantenimiento de funcionalidades para una plataforma web de alto tráfico, trabajando con PHP nativo en backend y HTML, jQuery y CSS en frontend.',
+        'Desarrollo y mantenimiento de aplicaciones web con PHP y Laravel. Implementación de nuevas funcionalidades, optimización de módulos, refactorización de código y resolución de incidencias en producción.',
       type: 'work',
     },
     {
       year: '06/24 - 09/25',
-      title: 'Desarrollador Web Full Java y PHP',
+      title: 'Desarrollador Web Java y PHP',
       subtitle: 'Factoría Biz',
       description:
-        'Desarrollo de nuevas funcionalidades y mantenimiento de aplicaciones web utilizando Laravel en el backend y Tailwind CSS, Alpine.js y Blade en el frontend.',
+        'Desarrollo de aplicaciones web con Java y Spring Boot, y PHP y Laravel. Implementación de funcionalidades backend y frontend, APIs, gestión de inventario y mantenimiento de plataformas web.',
       type: 'work',
     },
     {

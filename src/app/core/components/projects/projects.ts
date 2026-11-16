@@ -14,11 +14,12 @@ export class Projects {
   selectedProject = signal<Project | null>(null);
 
   projects: Project[] = [
-    // Inventario
+    // Sistema de Control de Inventario
     {
       id: 1,
       title: 'Sistema de Control de Inventario',
-      shortDesc: 'Aplicación full stack para la gestión de inventario con Angular y Spring Boot.',
+      shortDesc:
+        'Aplicación full stack para la gestión de inventario desarrollada con Java, Spring Boot y Angular.',
 
       overview:
         'Aplicación web full stack orientada al control de inventario, diseñada para gestionar productos, movimientos de stock, usuarios y estadísticas en tiempo real.',
@@ -32,7 +33,7 @@ export class Projects {
       ],
 
       architecture:
-        'Backend desarrollado con Spring Boot exponiendo APIs REST conectadas a MySQL. Frontend construido con Angular y Angular Material. Despliegue en Google Cloud Platform mediante Docker, incluyendo Keycloak para la gestión de identidad.',
+        'Backend desarrollado con Java 21 y Spring Boot, exponiendo APIs REST conectadas a MySQL. Frontend construido con Angular y Angular Material. Despliegue en Google Cloud Platform mediante Docker, incluyendo Keycloak para la gestión de identidad.',
 
       image: 'assets/img/projects-img/imgInventory/i1.png',
       videoUrl: '8IM5K84q6EM',
@@ -40,50 +41,80 @@ export class Projects {
       frontendRepo: 'https://github.com/alexmruiz/Front-Inventory',
       backendRepo: 'https://github.com/alexmruiz/Inventory-backend',
 
-      tech: ['Java 17', 'Spring Boot', 'Angular', 'MySQL', 'Keycloak', 'Docker', 'GCP'],
+      tech: [
+        'Java 21',
+        'Spring Boot 3',
+        'Spring Data JPA',
+        'Angular',
+        'Angular Material',
+        'MySQL',
+        'Keycloak',
+        'JWT',
+        'Docker',
+        'GCP',
+      ],
     },
     // StayBook
     {
       id: 2,
       title: 'StayBook · Plataforma Backend de Reservas Hoteleras',
-      shortDesc: 'Plataforma backend de reservas hoteleras construida con Java y Spring Boot.',
+      shortDesc:
+        'Arquitectura de microservicios para reservas hoteleras desarrollada con Java y Spring Boot.',
 
       overview:
-        'StayBook modela el flujo de reservas hoteleras mediante microservicios independientes para el catálogo, la disponibilidad y las reservas, las valoraciones y los usuarios. El proyecto pone el foco en límites de servicio claros, comunicación HTTP, seguridad basada en JWT y contratos REST documentados con OpenAPI. Es un proyecto de portfolio en evolución: sus capacidades actuales se distinguen de los requisitos pendientes para un despliegue productivo.',
+        'StayBook es una plataforma backend de reservas hoteleras desarrollada mediante una arquitectura de microservicios. Está compuesta por servicios independientes para autenticación, hoteles, reservas, reseñas y notificaciones. El proyecto aborda aspectos como la comunicación entre servicios, seguridad con JWT, mensajería asíncrona con RabbitMQ, resiliencia y control de concurrencia en las operaciones de reserva.',
 
       features: [
-        'Hotels: catálogo de hoteles, ciudades y servicios; integra reseñas y valoraciones',
-        'Booking: disponibilidad y ciclo de vida de reservas, asociadas al usuario autenticado',
-        'Reviews: gestión de reseñas y resúmenes de valoraciones por hotel',
-        'Auth: registro, inicio de sesión con JWT y gestión del perfil propio',
-        'Gateway: enrutamiento y validación de JWT; la importación de ciudades requiere ROLE_ADMIN',
-        'Config Server: configuración externa para los servicios que la habilitan',
-        'API REST documentada con OpenAPI; pruebas con JUnit, Spring Boot Test y H2',
+        'Auth: registro, autenticación mediante JWT y gestión de usuarios',
+        'Hotels: catálogo y gestión de hoteles, ciudades y servicios',
+        'Booking: gestión de disponibilidad y ciclo de vida de las reservas',
+        'Reviews: gestión de reseñas y valoraciones de hoteles',
+        'Notifications: servicio desacoplado para gestionar el envío de notificaciones por correo electrónico',
+        'RabbitMQ: comunicación asíncrona entre servicios mediante un broker de mensajería',
+        'Gateway: enrutamiento de peticiones y validación de JWT',
+        'Resilience4j: mecanismos de tolerancia a fallos mediante Circuit Breaker',
+        'Control de concurrencia mediante bloqueos pesimistas para evitar overbooking',
+        'APIs REST documentadas con OpenAPI/Swagger',
       ],
 
       architecture:
-        'Microservicios Java independientes detrás de un Gateway, con bases de datos aisladas y comunicación HTTP. La configuración y el despliegue descritos corresponden al estado de desarrollo del proyecto.',
+        'Arquitectura distribuida basada en microservicios Java con Spring Boot y Spring Cloud. Los servicios de dominio mantienen responsabilidades independientes y persistencia aislada. La comunicación síncrona se realiza mediante RestClient y HTTP Interfaces, mientras que RabbitMQ permite desacoplar el procesamiento de notificaciones mediante mensajería asíncrona.',
 
       architectureSections: [
         {
           title: 'Servicios y puertos',
           description:
-            'Gateway 8090 · Hotels 8080 · Reviews 8081 · Booking 8082 · Auth 8083 · Config Server 8888.',
+            'Gateway 8090 · Hotels 8080 · Reviews 8081 · Booking 8082 · Auth 8083 · Config Server 8888. El servicio Notifications utiliza el puerto definido en su configuración.',
         },
         {
-          title: 'Datos y comunicación',
+          title: 'Persistencia y comunicación',
           description:
-            'Cada servicio de dominio tiene su propia base PostgreSQL: hotels_db, reviews_db, booking_db y auth_db. Booking consulta Hotels y Reviews con RestClient; Hotels consulta Reviews con OpenFeign. Las entidades JPA y los datos no se comparten entre servicios.',
+            'Los servicios de dominio utilizan bases de datos PostgreSQL independientes. Booking consulta Hotels y Reviews mediante comunicación HTTP. Hotels también consulta Reviews. La comunicación asíncrona para las notificaciones se gestiona mediante RabbitMQ.',
         },
         {
-          title: 'Seguridad y documentación',
+          title: 'Mensajería y notificaciones',
           description:
-            'El Gateway requiere un Bearer JWT salvo para registro e inicio de sesión. La importación de ciudades requiere ROLE_ADMIN. Las API cuentan con contratos OpenAPI y Swagger UI; Resilience4j aporta tolerancia a fallos.',
+            'Notifications centraliza la gestión de notificaciones del sistema. Actualmente consume mensajes a través de RabbitMQ y se encarga del envío de correos electrónicos a los usuarios, manteniendo desacoplada esta responsabilidad del resto de servicios.',
+        },
+        {
+          title: 'Seguridad y resiliencia',
+          description:
+            'Spring Security y JWT permiten gestionar la autenticación y autorización. El Gateway valida los tokens y aplica las restricciones de acceso. Resilience4j incorpora el patrón Circuit Breaker para mejorar la tolerancia a fallos en las comunicaciones entre servicios.',
+        },
+        {
+          title: 'Concurrencia y reservas',
+          description:
+            'Se utilizan bloqueos pesimistas mediante PESSIMISTIC_WRITE para proteger las operaciones de reserva y evitar condiciones de carrera cuando varios usuarios intentan reservar simultáneamente la última habitación disponible.',
+        },
+        {
+          title: 'Testing y calidad',
+          description:
+            'Pruebas unitarias y de integración con JUnit 5, Mockito y Testcontainers. Documentación de las APIs REST mediante OpenAPI/Swagger. Integración continua con GitHub Actions y análisis de calidad mediante SonarCloud.',
         },
         {
           title: 'Estado de desarrollo',
           description:
-            'Config Server es opcional en los servicios que lo declaran. Hotels, Booking y Reviews usan ddl-auto=create-drop; Auth usa update. Hay Dockerfiles para Hotels y Reviews, pero no una orquestación completa. Antes de producción faltan migraciones versionadas, gestión segura de secretos y despliegue integral. GitHub Actions ejecuta Maven verify y SonarCloud, que requiere el secreto SONAR_TOKEN.',
+            'Proyecto personal en evolución. Config Server es opcional en los servicios que lo declaran. Hotels, Booking y Reviews utilizan ddl-auto=create-drop; Auth utiliza update. Hay Dockerfiles para Hotels y Reviews, pero no una orquestación completa. Antes de producción faltan migraciones versionadas, gestión segura de secretos y despliegue integral. GitHub Actions ejecuta Maven verify y SonarCloud, que requiere el secreto SONAR_TOKEN.',
         },
       ],
 
@@ -94,53 +125,83 @@ export class Projects {
         'assets/img/projects-img/imgStaybook/reviews.png',
         'assets/img/projects-img/imgStaybook/diagrama_staybook.png',
       ],
-      videoUrl: undefined, // opcional si no tienes demo
 
-      backendRepo: 'https://github.com/alexmruiz/staybook-microservices',
+      videoUrl: undefined,
+
+      backendRepo:
+        'https://github.com/alexmruiz/staybook-microservices',
 
       tech: [
         'Java 21',
-        'Spring Boot',
+        'Spring Boot 3',
         'Spring Cloud',
-        'Spring Web + Validation',
+        'Spring Security',
+        'JWT',
         'Spring Data JPA',
         'PostgreSQL',
-        'Spring Security + JWT',
-        'Gateway + OpenFeign + RestClient',
+        'RestClient',
+        'HTTP Interfaces',
+        'RabbitMQ',
         'Resilience4j',
-        'Springdoc OpenAPI',
-        'JUnit + Spring Boot Test + H2',
-        'GitHub Actions + SonarCloud',
+        'Circuit Breaker',
+        'JUnit 5',
+        'Mockito',
+        'Testcontainers',
+        'OpenAPI / Swagger',
+        'Docker',
+        'GitHub Actions',
+        'SonarCloud',
       ],
     },
-    // Tienda AmR Laravel 
+
+    // E-commerce Multidivisa
     {
       id: 3,
-      title: 'Tienda AmR',
-      shortDesc: 'Prototipo de tienda online desarrollada con Laravel y Livewire.',
+      title: 'E-commerce Multidivisa',
+      shortDesc:
+        'Tienda online desarrollada con Laravel y Livewire, con pagos mediante Stripe y gestión multidivisa.',
 
       overview:
-        'Prototipo de tienda online desarrollado con Laravel y Livewire 3, orientado a ofrecer una experiencia de compra dinámica y fluida, tanto para usuarios finales como para administradores.',
+        'Aplicación e-commerce desarrollada con Laravel 11 y Livewire 3, orientada a ofrecer una experiencia de compra dinámica. Incluye gestión de usuarios, catálogo de productos, carrito, pedidos, pagos mediante Stripe y funcionalidades de administración. El proyecto incorpora mecanismos de concurrencia, procesamiento asíncrono y automatización de tareas.',
 
       features: [
-        'Registro y autenticación de usuarios para la realización de compras',
-        'Carrito de compras con gestión dinámica de productos',
-        'Simulación del proceso de pago de pedidos',
-        'Generación automática de facturas en PDF al finalizar la compra',
-        'Panel de administración para la gestión de productos y categorías',
-        'Visualización de estadísticas de ventas mediante gráficas',
-        'Gestión de usuarios y asignación de roles (cliente y administrador)',
+        'Registro y autenticación de usuarios',
+        'Catálogo de productos y categorías',
+        'Carrito de compra con gestión dinámica de productos',
+        'Gestión de pedidos y proceso de checkout',
+        'Integración de pagos mediante Stripe y Laravel Cashier',
+        'Generación automática de facturas PDF',
+        'Procesamiento asíncrono de tareas mediante Jobs & Queues',
+        'Gestión multidivisa y actualización de tipos de cambio mediante API externa',
+        'Liberación automática del stock de carritos expirados',
+        'Panel de administración para gestionar productos, categorías y usuarios',
+        'Gestión de roles de usuario',
+        'Pruebas funcionales con PHPUnit',
       ],
 
       architecture:
-        'Aplicación monolítica desarrollada con Laravel, utilizando Blade y componentes Livewire 3 para implementar funcionalidades reactivas en el frontend. La persistencia de datos se realiza con MySQL, la generación de documentos PDF mediante Dompdf y la visualización de estadísticas con Chart.js. El proyecto está orientado a servir como base para una tienda online funcional y extensible.',
+        'Aplicación monolítica desarrollada con Laravel 11 y Livewire 3. La lógica de negocio de carrito, pedidos y checkout está desacoplada mediante una capa de servicios. Se utilizan transacciones y bloqueos pesimistas mediante lockForUpdate para garantizar la integridad del stock en compras simultáneas. Laravel Cashier gestiona la integración con Stripe, mientras que Jobs & Queues permiten ejecutar tareas en segundo plano. Las tareas programadas automatizan la expiración de carritos y la actualización de tipos de cambio.',
 
       image: 'assets/img/projects-img/imgEcomerce/publico.png',
       videoUrl: 't7v3UFn1XV0?si=ynS9qD9AZizhNSyV',
-      frontendRepo: undefined, // no aplica en monolito
+
+      frontendRepo: undefined,
       backendRepo: 'https://github.com/alexmruiz/Shop_Online',
 
-      tech: ['PHP', 'Laravel', 'Livewire 3', 'Blade', 'MySQL', 'Chart.js', 'Dompdf', 'Lang', 'Laravel Cashier', 'Test'],
+      tech: [
+        'PHP 8.2',
+        'Laravel 11',
+        'Livewire 3',
+        'Blade',
+        'MySQL',
+        'Stripe',
+        'Laravel Cashier',
+        'Jobs & Queues',
+        'Cron Jobs',
+        'API externa',
+        'Dompdf',
+        'PHPUnit',
+      ],
     },
   ];
 
