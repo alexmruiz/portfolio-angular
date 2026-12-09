@@ -68,51 +68,21 @@
     </div>
     <!-- Skills -->
     <div class="max-w-3xl mx-auto mt-28">
-      <h3 class="text-center text-2xl font-bold mb-14 text-[var(--text-main)]">Skills Técnicos</h3>
+      <h3 class="text-center text-2xl font-bold mb-14 text-[var(--text-main)]">Habilidades Técnicas</h3>
 
-      <div class="space-y-10">
-        <!-- Skill -->
-        <div class="skill-card">
-          <div class="skill-header">
-            <div class="flex items-center gap-3">
-              <i class="fab fa-php text-xl skill-icon php"></i>
-              <span>PHP</span>
-            </div>
-            <span class="skill-percent">80%</span>
+      <div class="grid gap-6 md:grid-cols-2">
+        @for (skillGroup of technicalSkills; track skillGroup.category) {
+        <article class="skill-card">
+          <h4 class="mb-4 font-semibold text-accent">{{ skillGroup.category }}</h4>
+          <div class="flex flex-wrap gap-2">
+            @for (skill of skillGroup.items; track skill) {
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm">
+              {{ skill }}
+            </span>
+            }
           </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress php" style="--value: 80%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-header">
-            <div class="flex items-center gap-3">
-              <i class="fab fa-java text-xl skill-icon java"></i>
-              <span>Java</span>
-            </div>
-            <span class="skill-percent">70%</span>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress java" style="--value: 70%"></div>
-          </div>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-header">
-            <div class="flex items-center gap-3">
-              <i class="fab fa-js text-xl skill-icon js"></i>
-              <span>JavaScript</span>
-            </div>
-            <span class="skill-percent">65%</span>
-          </div>
-
-          <div class="skill-bar">
-            <div class="skill-progress js" style="--value: 65%"></div>
-          </div>
-        </div>
+        </article>
+        }
       </div>
     </div>
   </div>

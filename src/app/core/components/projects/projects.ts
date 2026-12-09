@@ -17,41 +17,38 @@ export class Projects {
     // Sistema de Control de Inventario
     {
       id: 1,
-      title: 'Sistema de Control de Inventario',
+      title: 'Sistema de Gestión de Inventario',
       shortDesc:
-        'Aplicación full stack para la gestión de inventario desarrollada con Java, Spring Boot y Angular.',
+        'Aplicación web para la gestión y trazabilidad de inventario desarrollada con Java y Spring Boot.',
 
       overview:
-        'Aplicación web full stack orientada al control de inventario, diseñada para gestionar productos, movimientos de stock, usuarios y estadísticas en tiempo real.',
+        'Aplicación web para el control, la gestión y la trazabilidad de inventario en tiempo real, desarrollada con Java 21 y Spring Boot 3.',
 
       features: [
-        'Autenticación y autorización de usuarios mediante JWT y Keycloak',
-        'Gestión de productos y categorías con validaciones',
-        'Registro de entradas y salidas de stock',
-        'Dashboard con estadísticas dinámicas y gráficas',
-        'Exportación de reportes en formato Excel',
+        'Gestión y trazabilidad de inventario en tiempo real',
+        'Autenticación y autorización mediante Spring Security',
+        'Gestión de usuarios, roles y permisos',
+        'Pruebas unitarias y de integración con JUnit y Mockito',
       ],
 
       architecture:
-        'Backend desarrollado con Java 21 y Spring Boot, exponiendo APIs REST conectadas a MySQL. Frontend construido con Angular y Angular Material. Despliegue en Google Cloud Platform mediante Docker, incluyendo Keycloak para la gestión de identidad.',
+        'Aplicación desarrollada con Java 21 y Spring Boot 3, con PostgreSQL para la persistencia, Spring Security para la autenticación y autorización, y Thymeleaf, Tailwind CSS y Alpine.js para la interfaz.',
 
       image: 'assets/img/projects-img/imgInventory/i1.png',
-      videoUrl: '8IM5K84q6EM',
 
-      frontendRepo: 'https://github.com/alexmruiz/Front-Inventory',
       backendRepo: 'https://github.com/alexmruiz/Inventory-backend',
 
       tech: [
         'Java 21',
         'Spring Boot 3',
         'Spring Data JPA',
-        'Angular',
-        'Angular Material',
-        'MySQL',
-        'Keycloak',
-        'JWT',
-        'Docker',
-        'GCP',
+        'PostgreSQL',
+        'Spring Security',
+        'Thymeleaf',
+        'Tailwind CSS',
+        'Alpine.js',
+        'JUnit',
+        'Mockito',
       ],
     },
     // StayBook
@@ -154,55 +151,6 @@ export class Projects {
       ],
     },
 
-    // E-commerce Multidivisa
-    {
-      id: 3,
-      title: 'E-commerce Multidivisa',
-      shortDesc:
-        'Tienda online desarrollada con Laravel y Livewire, con pagos mediante Stripe y gestión multidivisa.',
-
-      overview:
-        'Aplicación e-commerce desarrollada con Laravel 11 y Livewire 3, orientada a ofrecer una experiencia de compra dinámica. Incluye gestión de usuarios, catálogo de productos, carrito, pedidos, pagos mediante Stripe y funcionalidades de administración. El proyecto incorpora mecanismos de concurrencia, procesamiento asíncrono y automatización de tareas.',
-
-      features: [
-        'Registro y autenticación de usuarios',
-        'Catálogo de productos y categorías',
-        'Carrito de compra con gestión dinámica de productos',
-        'Gestión de pedidos y proceso de checkout',
-        'Integración de pagos mediante Stripe y Laravel Cashier',
-        'Generación automática de facturas PDF',
-        'Procesamiento asíncrono de tareas mediante Jobs & Queues',
-        'Gestión multidivisa y actualización de tipos de cambio mediante API externa',
-        'Liberación automática del stock de carritos expirados',
-        'Panel de administración para gestionar productos, categorías y usuarios',
-        'Gestión de roles de usuario',
-        'Pruebas funcionales con PHPUnit',
-      ],
-
-      architecture:
-        'Aplicación monolítica desarrollada con Laravel 11 y Livewire 3. La lógica de negocio de carrito, pedidos y checkout está desacoplada mediante una capa de servicios. Se utilizan transacciones y bloqueos pesimistas mediante lockForUpdate para garantizar la integridad del stock en compras simultáneas. Laravel Cashier gestiona la integración con Stripe, mientras que Jobs & Queues permiten ejecutar tareas en segundo plano. Las tareas programadas automatizan la expiración de carritos y la actualización de tipos de cambio.',
-
-      image: 'assets/img/projects-img/imgEcomerce/publico.png',
-      videoUrl: 't7v3UFn1XV0?si=ynS9qD9AZizhNSyV',
-
-      frontendRepo: undefined,
-      backendRepo: 'https://github.com/alexmruiz/Shop_Online',
-
-      tech: [
-        'PHP 8.2',
-        'Laravel 11',
-        'Livewire 3',
-        'Blade',
-        'MySQL',
-        'Stripe',
-        'Laravel Cashier',
-        'Jobs & Queues',
-        'Cron Jobs',
-        'API externa',
-        'Dompdf',
-        'PHPUnit',
-      ],
-    },
   ];
 
   open(project: Project) {

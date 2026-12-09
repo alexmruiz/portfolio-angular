@@ -12,10 +12,11 @@ export class Hero {
   techStack = [
     { name: 'Java', icon: 'fa-brands fa-java' },
     { name: 'Spring Boot', icon: 'fa-solid fa-leaf' },
-    { name: 'PHP', icon: 'fa-brands fa-php' },
-    { name: 'Angular', icon: 'fa-brands fa-angular' },
-    { name: 'JavaScript', icon: 'fa-brands fa-js' },
-    { name: 'SQL', icon: 'fa-solid fa-database' },
+    { name: 'Spring Security', icon: 'fa-solid fa-shield-halved' },
+    { name: 'Hibernate / JPA', icon: 'fa-solid fa-database' },
+    { name: 'APIs REST', icon: 'fa-solid fa-code' },
+    { name: 'PostgreSQL', icon: 'fa-solid fa-database' },
+    { name: 'Docker', icon: 'fa-brands fa-docker' },
   ];
 
   isScrolled = signal(false);

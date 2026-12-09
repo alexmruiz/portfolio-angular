@@ -19,18 +19,18 @@ export class Cv {
   cvData = signal<CVItem[]>([
     {
       year: '11/25 - 08/26',
-      title: 'Desarrollador Web Full Stack',
+      title: 'Desarrollador Java',
       subtitle: 'BeSoccer Pro',
       description:
-        'Desarrollo y mantenimiento de aplicaciones web con PHP y Laravel. Implementación de nuevas funcionalidades, optimización de módulos, refactorización de código y resolución de incidencias en producción.',
+        'Desarrollo de módulos para la gestión de patrocinadores y encuestas corporativas. Refactorización de una herramienta SEO mediante separación por capas y mejora de su flujo de uso. Reestructuración del módulo multimedia aplicando responsabilidad única. Participación en la migración de un monolito Java 8 a microservicios y en el desarrollo de APIs REST con Java 21 y Spring Boot.',
       type: 'work',
     },
     {
       year: '06/24 - 09/25',
-      title: 'Desarrollador Web Java y PHP',
+      title: 'Desarrollador Java',
       subtitle: 'Factoría Biz',
       description:
-        'Desarrollo de aplicaciones web con Java y Spring Boot, y PHP y Laravel. Implementación de funcionalidades backend y frontend, APIs, gestión de inventario y mantenimiento de plataformas web.',
+        'Desarrollo de funcionalidades para la gestión y trazabilidad de inventario con Java 21, Spring Boot, PostgreSQL y Spring Security; pruebas con JUnit y Mockito. Desarrollo y mantenimiento de la plataforma LMS Infoba con arquitectura por capas, principios SOLID, Jenkins, SonarQube, OpenAPI/Swagger y pruebas con Testcontainers.',
       type: 'work',
     },
     {
@@ -42,6 +42,13 @@ export class Cv {
       type: 'education',
     },
     {
+      year: 'Formación continua',
+      title: 'Cursos destacados',
+      subtitle: 'Microservicios con Spring Boot, Cloud y Docker · JUnit 5 y Mockito · Modelado avanzado con MongoDB',
+      description: '',
+      type: 'course',
+    },
+    {
       year: '10/21 - 04/22',
       title: 'Prueba de acceso a la universidad para mayores de 25 años',
       subtitle: 'Universidad de Málaga',
@@ -49,6 +56,42 @@ export class Cv {
       type: 'education',
     },
   ]);
+
+  technicalSkills = [
+    {
+      category: 'Backend & APIs',
+      items: [
+        'Java 21/11',
+        'Spring Boot',
+        'Spring Cloud',
+        'Spring Security',
+        'Hibernate/JPA',
+        'REST',
+        'OpenAPI/Swagger',
+        'RestClient',
+      ],
+    },
+    {
+      category: 'Arquitectura & Calidad',
+      items: [
+        'Microservicios',
+        'Arquitectura Hexagonal y por Capas',
+        'SOLID',
+        'Clean Code',
+        'JUnit 5',
+        'Mockito',
+        'Testcontainers',
+      ],
+    },
+    {
+      category: 'Datos & Frontend',
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'JavaScript (ES6+)'],
+    },
+    {
+      category: 'DevOps & Metodologías',
+      items: ['Docker', 'Git', 'GitHub Actions', 'Jenkins', 'Jira', 'Confluence', 'Agile/Scrum'],
+    },
+  ];
 
   downloadCV() {
     window.open('assets/pdf/CV_ALEJANDRO_MOYA_RUIZ.pdf', '_blank');
